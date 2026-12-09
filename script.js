@@ -1598,10 +1598,11 @@ elInput.addEventListener('keydown', e => {
   }
 });
 
-elDropdown.addEventListener('pointerdown', e => {
+// Seleciona somente no clique/tap concluído. Não interceptar pointerdown:
+ // assim o toque pode virar gesto de rolagem sem selecionar um produto por engano.
+elDropdown.addEventListener('click', e => {
   const item = e.target.closest('.dropdown-item');
   if (!item) return;
-  e.preventDefault();
   const product = filteredItems[Number(item.dataset.index)];
   if (product) selectProduct(product);
 });
@@ -1691,10 +1692,10 @@ elCompareInput.addEventListener('focus', () => {
   }
 });
 
-elCompareDropdown.addEventListener('pointerdown', e => {
+// O clique seleciona; o pointerdown fica livre para a rolagem vertical no celular.
+elCompareDropdown.addEventListener('click', e => {
   const item = e.target.closest('.dropdown-item');
   if (!item) return;
-  e.preventDefault();
   const name = cmpFiltered[Number(item.dataset.index)];
   if (name) selectCompareProduct(name);
 });
