@@ -1130,3 +1130,61 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   body::before, .site-header::before, .site-header::after { animation: none !important; }
 }
+
+
+/* Correções de usabilidade mobile: rolagem nativa nas sugestões e nomes legíveis. */
+.search-dropdown {
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+.dropdown-item {
+  touch-action: pan-y;
+}
+@media (max-width: 760px) {
+  .search-dropdown {
+    max-height: min(62vh, 520px);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+  .dropdown-item {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    row-gap: 7px;
+  }
+  .dropdown-item-info {
+    flex: 1 1 calc(100% - 64px);
+  }
+  .dropdown-item-name {
+    display: -webkit-box;
+    overflow: visible;
+    white-space: normal;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+  .dropdown-item-tags {
+    flex: 0 0 calc(100% - 60px);
+    max-width: none;
+    margin-left: 60px;
+    justify-content: flex-start;
+  }
+  .catalog-card-name {
+    overflow: visible;
+    -webkit-line-clamp: 3;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 480px) {
+  .dropdown-item { padding: 12px; }
+  .dropdown-item-name { font-size: .88rem; line-height: 1.4; }
+  .catalog-card { min-height: 0; }
+  .catalog-card-top { align-items: flex-start; }
+  .catalog-card-name {
+    display: block;
+    font-size: .92rem;
+    line-height: 1.4;
+    -webkit-line-clamp: unset;
+  }
+}
