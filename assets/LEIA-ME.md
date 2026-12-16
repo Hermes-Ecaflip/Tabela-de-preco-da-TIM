@@ -2,8 +2,8 @@
 
 Coloque aqui o arquivo **oficial** da marca, com um destes nomes:
 
-- `logo-tim.svg` (preferido: nítido em qualquer tela)
-- `logo-tim.png` (alternativa: use pelo menos 600 px de largura e fundo transparente)
+- `logo-tim.png` (em uso: 560 × 155 px, fundo transparente)
+- `logo-tim.svg` (opcional: se o PNG faltar, o site tenta este)
 
 Fontes oficiais: o kit de marca do canal Revendas TIM, ou a página de logos do Grupo TIM
 (gruppotim.it → Press → Media tools → "Logo TIM Brasil").

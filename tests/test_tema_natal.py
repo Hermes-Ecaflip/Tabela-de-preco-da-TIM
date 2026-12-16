@@ -39,7 +39,8 @@ class TemaNatalTests(unittest.TestCase):
         self.assertIn(':root[data-season="natal"] .site-main', self.css)
 
     def test_logo_usa_arquivo_e_nao_imitacao(self):
-        self.assertIn('src="assets/logo-tim.svg"', self.html)
+        self.assertIn('src="assets/logo-tim.png"', self.html)
+        self.assertTrue((ROOT / "assets" / "logo-tim.png").exists())
         self.assertIn('class="brand-logo" role="img" aria-label="TIM"', self.html)
         self.assertNotIn("brand-logo-bars", self.html)
         self.assertIn("object-fit: contain", self.css)

@@ -112,7 +112,7 @@ O site entra sozinho no visual de Natal de **1º de dezembro a 6 de janeiro** e 
 
 ### 🏷️ Logo
 
-A logo vem do arquivo oficial em `assets/logo-tim.svg` (ou `.png`). Veja `assets/LEIA-ME.md`.
+A logo vem do arquivo oficial em `assets/logo-tim.png`. Veja `assets/LEIA-ME.md`.
 
 ---
 
