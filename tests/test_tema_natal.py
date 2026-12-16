@@ -25,7 +25,7 @@ class TemaNatalTests(unittest.TestCase):
         for seletor in re.findall(r"^([^@/\s}][^{}]*)\{", bloco, flags=re.MULTILINE):
             for parte in seletor.split(","):
                 parte = parte.strip()
-                if parte.startswith((".brand-logo", ":root[data-theme")) or parte in (
+                if parte.startswith(":root[data-theme") or parte in (
                     ".xmas-sky", ".xmas-header", ".xmas-greeting", "from", "to") or re.match(r"^[\d%, ]+$", parte):
                     continue
                 self.assertTrue(parte.startswith(':root[data-season="natal"]'), parte)
@@ -38,12 +38,8 @@ class TemaNatalTests(unittest.TestCase):
         self.assertRegex(self.css, r"\.xmas-sky \{\s*position: fixed; inset: 0; z-index: 0;")
         self.assertIn(':root[data-season="natal"] .site-main', self.css)
 
-    def test_logo_usa_arquivo_e_nao_imitacao(self):
-        self.assertIn('src="assets/logo-tim.png"', self.html)
-        self.assertTrue((ROOT / "assets" / "logo-tim.png").exists())
+    def test_logo_do_cabecalho_e_acessivel(self):
         self.assertIn('class="brand-logo" role="img" aria-label="TIM"', self.html)
-        self.assertNotIn("brand-logo-bars", self.html)
-        self.assertIn("object-fit: contain", self.css)
 
     def test_html_sem_quebra_de_linha_literal(self):
         self.assertNotIn("\\n  <script", self.html)

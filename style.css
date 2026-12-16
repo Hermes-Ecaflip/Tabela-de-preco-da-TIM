@@ -1026,19 +1026,6 @@ summary {
    8. rodapé · 9. tema escuro · 10. telas menores · 11. menos movimento
    ═══════════════════════════════════════════════════════════ */
 
-/* Logo oficial (vale o ano todo): placa branca preserva as cores da marca */
-.brand-logo {
-  padding: 8px 12px; overflow: hidden; color: #0b2a6f; background: #fff;
-  border: 1px solid rgba(255,255,255,.7); box-shadow: 0 6px 18px rgba(3,12,32,.28);
-}
-.brand-logo-img {
-  width: 100%; height: 100%; display: none; object-fit: contain; object-position: center;
-}
-.brand-logo.is-loaded { width: auto; min-width: 82px; }
-.brand-logo.is-loaded .brand-logo-img { width: auto; max-width: 150px; display: block; }
-.brand-logo.is-loaded .brand-logo-word { display: none; }
-.brand-logo-word { color: #0b2a6f; }
-
 /* 1. Paleta ------------------------------------------------- */
 :root[data-season="natal"] {
   --xmas-pine-950: #03201a;
@@ -1190,7 +1177,6 @@ summary {
   background: radial-gradient(closest-side, rgba(241,220,170,.32), transparent);
   animation: xmas-halo 6s ease-in-out infinite;
 }
-:root[data-season="natal"] .brand-logo { border-color: rgba(241,220,170,.85); }
 :root[data-season="natal"] .brand-text p { color: #d4e8dc; }
 :root[data-season="natal"] .status-pill { color: #e6fff1; background: rgba(12,112,74,.35); border-color: rgba(190,238,207,.24); }
 :root[data-season="natal"] .status-dot { background: #8ce2a8; box-shadow: 0 0 0 4px rgba(140,226,168,.13); }
@@ -1290,24 +1276,14 @@ summary {
 :root[data-season="natal"][data-theme="dark"] .dropdown-item.focused,
 :root[data-season="natal"][data-theme="dark"] .dropdown-item[aria-selected="true"] { background: #173a2d; }
 :root[data-season="natal"][data-theme="dark"] .price-spotlight { box-shadow: inset 0 3px 0 #b8935a, var(--shadow-sm); }
-:root[data-theme="dark"] .brand-logo { background: #f8fafc; }
 
 /* 10. Telas menores ---------------------------------------- */
 @media (max-width: 760px) {
-  .brand-logo { padding: 7px 10px; }
   :root[data-season="natal"] .header-inner { padding-top: 12px; }
   :root[data-season="natal"] .xmas-bulb:nth-child(odd) { display: none; }  /* metade das lâmpadas */
   :root[data-season="natal"] .xmas-header .xmas-snow--near,
   :root[data-season="natal"] .xmas-sky .xmas-snow--mid { display: none; }    /* menos camadas no celular */
   :root[data-season="natal"] .brand::before { left: 34px; width: 120px; height: 90px; margin: -45px 0 0 -60px; }
-}
-@media (max-width: 760px) {
-  .brand-logo.is-loaded { min-width: 60px; }
-  .brand-logo.is-loaded .brand-logo-img { max-width: 112px; }
-}
-@media (max-width: 480px) {
-  .brand-logo { padding: 6px 9px; }
-  .brand-logo.is-loaded .brand-logo-img { max-width: 92px; }
 }
 
 /* 11. Menos movimento: cena parada e iluminada, sem nada caindo ou piscando */
