@@ -24,6 +24,7 @@
 
 import hashlib
 import json
+import os
 import re
 import urllib.parse
 from datetime import datetime
@@ -390,6 +391,16 @@ def atualizar_index_html(data_br, total, versao_script, versao_estilo):
     )
     if substituicoes != 1:
         raise RuntimeError("Não foi possível localizar a inclusão de style.css em index.html.")
+
+    # O simulador de comissão também recebe versão, para não ficar preso no cache
+    if os.path.exists("comissionamento.js"):
+        versao_comissao = calcular_versao_arquivo("comissionamento.js")
+        html = re.sub(
+            r'<script src="comissionamento\.js(?:\?v=[^"]*)?"></script>',
+            f'<script src="comissionamento.js?v={versao_comissao}"></script>',
+            html,
+            count=1,
+        )
 
     with open("index.html", "w", encoding="utf-8") as f:
         f.write(html)

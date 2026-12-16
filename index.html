@@ -13,25 +13,51 @@
       try { savedTheme = localStorage.getItem(storageKey); } catch (error) { /* armazenamento indisponível */ }
       const systemTheme = window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       document.documentElement.dataset.theme = ['light', 'dark'].includes(savedTheme) ? savedTheme : systemTheme;
+
+      // Temporada de Natal: de 1º/12 a 6/1. Para testar: ?natal=1 (liga) ou ?natal=0 (desliga)
+      const forced = new URLSearchParams(location.search).get('natal');
+      const today = new Date();
+      const inSeason = today.getMonth() === 11 || (today.getMonth() === 0 && today.getDate() <= 6);
+      if (forced === '1' || (forced !== '0' && inSeason)) document.documentElement.dataset.season = 'natal';
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3812f1811f1f">
+  <link rel="stylesheet" href="style.css?v=09527104e67e">
 </head>
 <body>
 
   <a class="skip-link" href="#mainContent">Ir para a consulta</a>
 
+  <!-- Neve de fundo da temporada de Natal: fica atrás do conteúdo, nunca sobre os preços -->
+  <div class="xmas-sky" aria-hidden="true">
+    <span class="xmas-snow xmas-snow--far"></span>
+    <span class="xmas-snow xmas-snow--mid"></span>
+  </div>
+
   <!-- ════════════════════════════════════════════════════
        CABEÇALHO — Identidade visual e data da tabela
   ════════════════════════════════════════════════════ -->
   <header class="site-header" role="banner">
+    <!-- Decoração de Natal (puramente visual; some fora da temporada) -->
+    <div class="xmas-header" aria-hidden="true">
+      <span class="xmas-snow xmas-snow--far"></span>
+      <span class="xmas-snow xmas-snow--mid"></span>
+      <span class="xmas-snow xmas-snow--near"></span>
+      <div class="xmas-garland">
+        <svg class="xmas-garland-wire" viewBox="0 0 1200 32" preserveAspectRatio="none" focusable="false">
+          <path d="M0 3 Q150 27 300 3 Q450 27 600 3 Q750 27 900 3 Q1050 27 1200 3" pathLength="1"></path>
+        </svg>
+        <i class="xmas-bulb xmas-bulb--red" style="--i:0;left:1.79%;top:6.2px"></i><i class="xmas-bulb xmas-bulb--gold" style="--i:1;left:5.36%;top:11.1px"></i><i class="xmas-bulb xmas-bulb--green" style="--i:2;left:8.93%;top:14.0px"></i><i class="xmas-bulb xmas-bulb--warm" style="--i:3;left:12.50%;top:15.0px"></i><i class="xmas-bulb xmas-bulb--red" style="--i:4;left:16.07%;top:14.0px"></i><i class="xmas-bulb xmas-bulb--gold" style="--i:5;left:19.64%;top:11.1px"></i><i class="xmas-bulb xmas-bulb--green" style="--i:6;left:23.21%;top:6.2px"></i><i class="xmas-bulb xmas-bulb--warm" style="--i:7;left:26.79%;top:6.2px"></i><i class="xmas-bulb xmas-bulb--red" style="--i:8;left:30.36%;top:11.1px"></i><i class="xmas-bulb xmas-bulb--gold" style="--i:9;left:33.93%;top:14.0px"></i><i class="xmas-bulb xmas-bulb--green" style="--i:10;left:37.50%;top:15.0px"></i><i class="xmas-bulb xmas-bulb--warm" style="--i:11;left:41.07%;top:14.0px"></i><i class="xmas-bulb xmas-bulb--red" style="--i:12;left:44.64%;top:11.1px"></i><i class="xmas-bulb xmas-bulb--gold" style="--i:13;left:48.21%;top:6.2px"></i><i class="xmas-bulb xmas-bulb--green" style="--i:14;left:51.79%;top:6.2px"></i><i class="xmas-bulb xmas-bulb--warm" style="--i:15;left:55.36%;top:11.1px"></i><i class="xmas-bulb xmas-bulb--red" style="--i:16;left:58.93%;top:14.0px"></i><i class="xmas-bulb xmas-bulb--gold" style="--i:17;left:62.50%;top:15.0px"></i><i class="xmas-bulb xmas-bulb--green" style="--i:18;left:66.07%;top:14.0px"></i><i class="xmas-bulb xmas-bulb--warm" style="--i:19;left:69.64%;top:11.1px"></i><i class="xmas-bulb xmas-bulb--red" style="--i:20;left:73.21%;top:6.2px"></i><i class="xmas-bulb xmas-bulb--gold" style="--i:21;left:76.79%;top:6.2px"></i><i class="xmas-bulb xmas-bulb--green" style="--i:22;left:80.36%;top:11.1px"></i><i class="xmas-bulb xmas-bulb--warm" style="--i:23;left:83.93%;top:14.0px"></i><i class="xmas-bulb xmas-bulb--red" style="--i:24;left:87.50%;top:15.0px"></i><i class="xmas-bulb xmas-bulb--gold" style="--i:25;left:91.07%;top:14.0px"></i><i class="xmas-bulb xmas-bulb--green" style="--i:26;left:94.64%;top:11.1px"></i><i class="xmas-bulb xmas-bulb--warm" style="--i:27;left:98.21%;top:6.2px"></i>
+      </div>
+    </div>
     <div class="header-inner">
       <div class="brand">
-        <span class="brand-logo" aria-label="TIM">
-          <span class="brand-logo-word">TIM</span>
-          <span class="brand-logo-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-logo" role="img" aria-label="TIM">
+          <img class="brand-logo-img" src="assets/logo-tim.svg" alt="" decoding="async"
+               onload="this.parentNode.classList.add('is-loaded')"
+               onerror="if (!this.dataset.retry) { this.dataset.retry = '1'; this.src = 'assets/logo-tim.png'; }">
+          <span class="brand-logo-word" aria-hidden="true">TIM</span>
         </span>
         <div class="brand-text">
           <h1>Consulta de Preços</h1>
@@ -512,12 +538,13 @@
   ════════════════════════════════════════════════════ -->
   <footer class="site-footer" role="contentinfo">
     <div class="footer-inner">
-      <p><strong>Consulta TIM Revendas</strong><span>Ferramenta interna de apoio à venda</span></p>
+      <p><strong>Consulta TIM Revendas</strong><span>Ferramenta interna de apoio à venda</span><span class="xmas-greeting">Boas festas e ótimas vendas!</span></p>
       <p>305 itens &middot; Atualizado em <time datetime="2026-12-16">16/12/2026</time> &middot; Com fidelização</p>
     </div>
   </footer>
 
   <script src="historico.js?v=1f76449c571e"></script>
-  <script src="script.js?v=bf45812d0ab9"></script>\n  <script src="comissionamento.js?v=1"></script>
+  <script src="script.js?v=5468a29c4c9f"></script>
+  <script src="comissionamento.js?v=20f8789f80c0"></script>
 </body>
 </html>

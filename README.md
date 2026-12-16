@@ -100,6 +100,22 @@ O `historico.js` guarda, para cada produto e plano, apenas os pontos em que o pr
 
 ---
 
+## 🎄 Tema de Natal
+
+O site entra sozinho no visual de Natal de **1º de dezembro a 6 de janeiro** e volta ao visual padrão depois, sem precisar mexer em nada. Para testar fora da época, abra o site com `?natal=1` no fim do endereço; para desligar, use `?natal=0`.
+
+- Neve em três profundidades (velocidades e tamanhos diferentes), sempre **atrás** dos cartões, nunca sobre os preços
+- Varal de luzes no topo do cabeçalho, que acende em sequência ao abrir a página e cintila suavemente
+- Faixa vermelha TIM com fio dourado e brilho periódico, halo dourado atrás da logo e transições suaves entre as abas
+- Com "reduzir movimento" ativado no aparelho, a cena fica parada e iluminada, sem nada caindo ou piscando
+- Todo o tema fica no fim do `style.css`, na seção **TEMPORADA DE NATAL**, e só vale quando `<html data-season="natal">`
+
+### 🏷️ Logo
+
+A logo vem do arquivo oficial em `assets/logo-tim.svg` (ou `.png`). Veja `assets/LEIA-ME.md`.
+
+---
+
 ## 🗂️ Estrutura do Projeto
 
 ```
@@ -115,6 +131,7 @@ Tabela-de-preco-da-TIM/
 ├── historico.js            # Histórico de preços do Comparador (gerado automaticamente)
 ├── processar_planilha.py   # Script Python de extração da planilha atual
 ├── processar_historico.py  # Script Python que monta o histórico a partir de tabelas/
+├── assets/                 # Logo oficial da TIM (logo-tim.svg)
 ├── tests/                  # Testes de Boosts, histórico e integridade do site
 ├── tabelas/                # Planilhas por data (22.10.xlsx, 29.10.xlsx...) — envie aqui
 ├── tabela_precos.xlsx      # Tabela atual do site (atualizada sozinha a partir de tabelas/)

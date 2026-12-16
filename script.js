@@ -373,7 +373,8 @@ function applyTheme(theme, persist = false) {
   elThemeToggle.setAttribute('aria-label', actionLabel);
   elThemeToggle.title = actionLabel;
   elThemeToggleText.textContent = isDark ? 'Tema claro' : 'Tema escuro';
-  elThemeColorMeta.content = isDark ? '#08111f' : '#061436';
+  const isChristmas = document.documentElement.dataset.season === 'natal';
+  elThemeColorMeta.content = isChristmas ? (isDark ? '#03201a' : '#062b23') : (isDark ? '#08111f' : '#061436');
 
   if (persist) {
     try { localStorage.setItem(THEME_STORAGE_KEY, nextTheme); } catch (error) { /* armazenamento indisponível */ }
