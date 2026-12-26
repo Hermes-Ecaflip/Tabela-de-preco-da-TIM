@@ -124,6 +124,14 @@ Entra sozinho de **26 de dezembro a 6 de janeiro**, todos os anos, e depois o si
 
 ---
 
+## 🕹️ Jogo escondido
+
+O site tem um jogo de labirinto escondido, o **Caça-Sinal**. Ele abre quando alguém digita o código secreto no campo de busca de produtos. Depois disso, um atalho discreto fica no rodapé daquele aparelho, e o botão "Esconder o jogo de novo" o remove.
+
+O código não está escrito aqui nem no `jogo.js` (só um resumo numérico dele), porque o repositório é público. Isso serve para manter a surpresa, não é uma proteção. Para trocar o código, rode `node jogo.js NOVOCODIGO` e cole o número em `HASH_DO_CODIGO`, no início do `jogo.js`.
+
+---
+
 ## 🗂️ Estrutura do Projeto
 
 ```
@@ -136,6 +144,7 @@ Tabela-de-preco-da-TIM/
 ├── index.html              # HTML semântico (header / main / footer)
 ├── style.css               # Estilos organizados por seções comentadas
 ├── script.js               # Lógica JavaScript com comentários
+├── jogo.js                 # Jogo escondido (Caça-Sinal)
 ├── historico.js            # Histórico de preços do Comparador (gerado automaticamente)
 ├── processar_planilha.py   # Script Python de extração da planilha atual
 ├── processar_historico.py  # Script Python que monta o histórico a partir de tabelas/

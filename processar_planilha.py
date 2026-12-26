@@ -392,12 +392,13 @@ def atualizar_index_html(data_br, total, versao_script, versao_estilo):
     if substituicoes != 1:
         raise RuntimeError("Não foi possível localizar a inclusão de style.css em index.html.")
 
-    # O simulador de comissão também recebe versão, para não ficar preso no cache
-    if os.path.exists("comissionamento.js"):
-        versao_comissao = calcular_versao_arquivo("comissionamento.js")
+    # O simulador de comissão e o jogo também recebem versão, para não ficarem presos no cache
+    for arquivo in ("comissionamento.js", "jogo.js"):
+        if not os.path.exists(arquivo):
+            continue
         html = re.sub(
-            r'<script src="comissionamento\.js(?:\?v=[^"]*)?"></script>',
-            f'<script src="comissionamento.js?v={versao_comissao}"></script>',
+            rf'<script src="{re.escape(arquivo)}(?:\?v=[^"]*)?"></script>',
+            f'<script src="{arquivo}?v={calcular_versao_arquivo(arquivo)}"></script>',
             html,
             count=1,
         )
