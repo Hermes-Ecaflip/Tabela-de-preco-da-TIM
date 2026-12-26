@@ -102,13 +102,25 @@ O `historico.js` guarda, para cada produto e plano, apenas os pontos em que o pr
 
 ## 🎄 Tema de Natal
 
-O site entra sozinho no visual de Natal de **1º de dezembro a 6 de janeiro** e volta ao visual padrão depois, sem precisar mexer em nada. Para testar fora da época, abra o site com `?natal=1` no fim do endereço; para desligar, use `?natal=0`.
+O site entra sozinho no visual de Natal de **1º a 25 de dezembro** e passa para o de Ano Novo no dia 26, sem precisar mexer em nada. Para testar fora da época, abra o site com `?natal=1` no fim do endereço; para desligar, use `?natal=0`.
 
 - Neve em três profundidades (velocidades e tamanhos diferentes), sempre **atrás** dos cartões, nunca sobre os preços
 - Varal de luzes no topo do cabeçalho, que acende em sequência ao abrir a página e cintila suavemente
 - Faixa vermelha TIM com fio dourado e brilho periódico, halo dourado atrás da logo e transições suaves entre as abas
 - Com "reduzir movimento" ativado no aparelho, a cena fica parada e iluminada, sem nada caindo ou piscando
 - Todo o tema fica no fim do `style.css`, na seção **TEMPORADA DE NATAL**, e só vale quando `<html data-season="natal">`
+
+---
+
+## 🎆 Tema de Ano Novo
+
+Entra sozinho de **26 de dezembro a 6 de janeiro**, todos os anos, e depois o site volta ao visual padrão. Para testar fora da época, use `?anonovo=1` no fim do endereço; para ver o visual padrão, `?anonovo=0`.
+
+- Céu da meia-noite no cabeçalho, com estrelas e fogos em dourado, prata, azul e vermelho TIM
+- Contagem para a virada: em dias até 30/12, em horas e minutos no dia 31 e "Feliz ANO!" a partir de 1º/1 (o ano é calculado sozinho)
+- Bolhas de champanhe subindo **atrás** dos cartões, nunca sobre os preços
+- Com "reduzir movimento" ativado no aparelho, o céu fica parado e iluminado
+- Todo o tema fica no `style.css`, na seção **TEMPORADA DE ANO NOVO**, e só vale quando `<html data-season="ano-novo">`
 
 ---
 

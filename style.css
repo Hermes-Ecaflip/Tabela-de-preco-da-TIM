@@ -1018,7 +1018,7 @@ summary {
 /* ═══════════════════════════════════════════════════════════
    TEMPORADA DE NATAL — camada exclusivamente visual
    Ativa só quando <html data-season="natal"> (definido no <head>,
-   de 1º/12 a 6/1, ou forçado com ?natal=1 / ?natal=0).
+   de 1º/12 a 25/12, ou forçado com ?natal=1 / ?natal=0).
    Não altera dados, cálculos, regras ou interações.
 
    Ordem: 1. paleta · 2. keyframes · 3. neve · 4. cabeçalho e logo
@@ -1301,6 +1301,308 @@ summary {
   :root[data-season="natal"] .xmas-snow--mid,
   :root[data-season="natal"] .xmas-snow--near { display: none; }
   :root[data-season="natal"] .theme-toggle::after { display: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TEMPORADA DE ANO NOVO — camada exclusivamente visual
+   Ativa só quando <html data-season="ano-novo"> (definido no <head>,
+   de 26/12 a 6/1, ou forçado com ?anonovo=1 / ?anonovo=0).
+   Não altera dados, cálculos, regras, interações nem a logo.
+
+   Ordem: 1. paleta · 2. keyframes · 3. bolhas de fundo · 4. cabeçalho
+   5. fogos · 6. contagem · 7. navegação e superfícies · 8. microinterações
+   9. rodapé · 10. tema escuro · 11. telas menores · 12. menos movimento
+   ═══════════════════════════════════════════════════════════ */
+
+/* 1. Paleta: meia-noite, champanhe e prata ------------------- */
+:root[data-season="ano-novo"] {
+  --ny-night-950: #040b22;
+  --ny-night-900: #0a1740;
+  --ny-night-700: #17296b;
+  --ny-gold: #e2bd72;
+  --ny-gold-soft: #f7e6bd;
+  --ny-gold-ink: #7a5714;           /* dourado legível sobre branco */
+  --ny-gold-100: #fbf3e0;
+  --ny-silver: #dfe7f5;
+  --ny-bubble: 196,150,62;
+  --ny-sky-opacity: .42;
+}
+:root[data-season="ano-novo"][data-theme="dark"] {
+  --ny-gold-ink: #f0d08d;
+  --ny-gold-100: #2f2814;
+  --ny-bubble: 240,208,141;
+  --ny-sky-opacity: .38;
+}
+
+/* 2. Keyframes ----------------------------------------------- */
+@keyframes ny-rise      { from { transform: translate3d(0,0,0); } to { transform: translate3d(0,calc(var(--tile-h) * -1),0); } }
+@keyframes ny-sway      { from { transform: translate3d(calc(var(--sway) * -1),0,0); } to { transform: translate3d(var(--sway),0,0); } }
+@keyframes ny-fade-in   { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ny-star      { from { opacity: .3; } to { opacity: 1; } }
+/* Fogos: rastro sobe (0–8%), explode (8–16%), cai e apaga (até 32%), pausa até o próximo ciclo */
+@keyframes ny-trail     { 0% { opacity: 0; transform: translateY(58px) scaleY(.4); } 3% { opacity: .9; } 7% { opacity: .7; transform: translateY(4px) scaleY(1); } 9%, 100% { opacity: 0; transform: translateY(0) scaleY(.2); } }
+@keyframes ny-burst-out { 0%, 8% { opacity: 0; transform: scale(.08); animation-timing-function: cubic-bezier(.1,.8,.3,1); } 9% { opacity: 1; } 18% { opacity: 1; transform: scale(1); animation-timing-function: ease-in; } 32%, 100% { opacity: 0; transform: translateY(9px) scale(1.06); } }
+@keyframes ny-burst-in  { 0%, 9% { opacity: 0; transform: scale(.08) rotate(-12deg); animation-timing-function: cubic-bezier(.1,.8,.3,1); } 10% { opacity: 1; } 20% { opacity: .95; transform: scale(1) rotate(0); animation-timing-function: ease-in; } 29%, 100% { opacity: 0; transform: translateY(6px) scale(1.04) rotate(0); } }
+@keyframes ny-flash     { 0%, 7.5% { opacity: 0; } 9% { opacity: .6; } 24%, 100% { opacity: 0; } }
+@keyframes ny-halo      { from { opacity: .5; transform: scale(.94); } to { opacity: 1; transform: scale(1.06); } }
+@keyframes ny-sheen     { 0%, 70% { background-position: -45% 0, 0 0; } 100% { background-position: 145% 0, 0 0; } }
+@keyframes ny-pop       { from { opacity: 0; transform: translateY(-8px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes ny-underline { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes ny-panel-in  { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Decoração escondida fora da temporada */
+.ny-sky, .ny-header, .ny-countdown, .ny-greeting { display: none; }
+
+/* 3. Bolhas de champanhe: sobem em duas profundidades, atrás dos cartões */
+:root[data-season="ano-novo"] .ny-sky {
+  position: fixed; inset: 0; z-index: 0; display: block; overflow: hidden; pointer-events: none;
+  opacity: var(--ny-sky-opacity);
+}
+:root[data-season="ano-novo"] .site-main,
+:root[data-season="ano-novo"] .site-footer { position: relative; z-index: 1; }
+:root[data-season="ano-novo"] .ny-bubbles {
+  position: absolute; inset: 0 -30px; display: block; will-change: transform;
+}
+:root[data-season="ano-novo"] .ny-bubbles::before {
+  content: ""; position: absolute; inset: 0; bottom: calc(var(--tile-h) * -1);
+  background-repeat: repeat; will-change: transform;
+}
+:root[data-season="ano-novo"] .ny-bubbles--far { --tile-h: 420px; --sway: 6px; animation: ny-sway 7s ease-in-out infinite alternate; }
+:root[data-season="ano-novo"] .ny-bubbles--far::before {
+  background-size: 300px 420px;
+  background-image:
+    radial-gradient(circle at 187.1px 411.1px, rgba(var(--ny-bubble),.9) 0.5px, transparent 1.2px),
+    radial-gradient(circle at 188px 412px, rgba(var(--ny-bubble),.10) 1.8px, rgba(var(--ny-bubble),.75) 2.6px, transparent 3.5px),
+    radial-gradient(circle at 275.1px 18.1px, rgba(var(--ny-bubble),.9) 0.5px, transparent 1.2px),
+    radial-gradient(circle at 276px 19px, rgba(var(--ny-bubble),.10) 1.9px, rgba(var(--ny-bubble),.75) 2.7px, transparent 3.6px),
+    radial-gradient(circle at 131.0px 336.0px, rgba(var(--ny-bubble),.9) 0.5px, transparent 1.2px),
+    radial-gradient(circle at 132px 337px, rgba(var(--ny-bubble),.10) 2.1px, rgba(var(--ny-bubble),.75) 2.9px, transparent 3.8px),
+    radial-gradient(circle at 83.4px 60.4px, rgba(var(--ny-bubble),.9) 0.3px, transparent 1.0px),
+    radial-gradient(circle at 84px 61px, rgba(var(--ny-bubble),.10) 1.2px, rgba(var(--ny-bubble),.75) 1.7px, transparent 2.6px),
+    radial-gradient(circle at 130.2px 198.2px, rgba(var(--ny-bubble),.9) 0.4px, transparent 1.1px),
+    radial-gradient(circle at 131px 199px, rgba(var(--ny-bubble),.10) 1.5px, rgba(var(--ny-bubble),.75) 2.2px, transparent 3.1px),
+    radial-gradient(circle at 131.1px 10.1px, rgba(var(--ny-bubble),.9) 0.4px, transparent 1.1px),
+    radial-gradient(circle at 132px 11px, rgba(var(--ny-bubble),.10) 1.7px, rgba(var(--ny-bubble),.75) 2.5px, transparent 3.4px),
+    radial-gradient(circle at 212.0px 147.0px, rgba(var(--ny-bubble),.9) 0.5px, transparent 1.2px),
+    radial-gradient(circle at 213px 148px, rgba(var(--ny-bubble),.10) 1.9px, rgba(var(--ny-bubble),.75) 2.8px, transparent 3.7px);
+  animation: ny-rise 46s linear infinite;
+}
+:root[data-season="ano-novo"] .ny-bubbles--near { --tile-h: 640px; --sway: 14px; animation: ny-sway 9s ease-in-out infinite alternate; }
+:root[data-season="ano-novo"] .ny-bubbles--near::before {
+  background-size: 460px 640px;
+  background-image:
+    radial-gradient(circle at 197.4px 134.4px, rgba(var(--ny-bubble),.9) 0.8px, transparent 1.5px),
+    radial-gradient(circle at 199px 136px, rgba(var(--ny-bubble),.10) 3.3px, rgba(var(--ny-bubble),.75) 4.7px, transparent 5.6px),
+    radial-gradient(circle at 27.4px 92.4px, rgba(var(--ny-bubble),.9) 0.8px, transparent 1.5px),
+    radial-gradient(circle at 29px 94px, rgba(var(--ny-bubble),.10) 3.2px, rgba(var(--ny-bubble),.75) 4.6px, transparent 5.5px),
+    radial-gradient(circle at 420.5px 523.5px, rgba(var(--ny-bubble),.9) 0.8px, transparent 1.5px),
+    radial-gradient(circle at 422px 525px, rgba(var(--ny-bubble),.10) 3.1px, rgba(var(--ny-bubble),.75) 4.4px, transparent 5.3px),
+    radial-gradient(circle at 333.4px 36.4px, rgba(var(--ny-bubble),.9) 0.8px, transparent 1.5px),
+    radial-gradient(circle at 335px 38px, rgba(var(--ny-bubble),.10) 3.2px, rgba(var(--ny-bubble),.75) 4.6px, transparent 5.5px),
+    radial-gradient(circle at 238.1px 405.1px, rgba(var(--ny-bubble),.9) 1.0px, transparent 1.7px),
+    radial-gradient(circle at 240px 407px, rgba(var(--ny-bubble),.10) 3.8px, rgba(var(--ny-bubble),.75) 5.4px, transparent 6.3px),
+    radial-gradient(circle at 104.1px 418.1px, rgba(var(--ny-bubble),.9) 1.0px, transparent 1.7px),
+    radial-gradient(circle at 106px 420px, rgba(var(--ny-bubble),.10) 3.8px, rgba(var(--ny-bubble),.75) 5.5px, transparent 6.4px);
+  animation: ny-rise 32s linear infinite;
+}
+
+/* 4. Cabeçalho: céu da virada --------------------------------- */
+:root[data-season="ano-novo"] .site-header {
+  position: relative; overflow: hidden; border-bottom: 0;
+  background:
+    radial-gradient(ellipse 50% 130% at 50% 130%, rgba(226,189,114,.26), transparent 66%),
+    radial-gradient(ellipse 40% 130% at 96% -20%, rgba(0,87,231,.34), transparent 64%),
+    linear-gradient(110deg, var(--navy-950) 0%, var(--ny-night-900) 48%, var(--ny-night-950) 100%);
+}
+:root[data-season="ano-novo"] .site-header::after {
+  content: ""; position: absolute; z-index: 2; right: 0; bottom: 0; left: 0; height: 4px;
+  background:
+    linear-gradient(100deg, transparent 0 40%, rgba(255,255,255,.95) 50%, transparent 60% 100%),
+    linear-gradient(90deg, #0057e7, var(--ny-gold) 28%, var(--ny-gold-soft) 50%, var(--ny-gold) 72%, #0057e7);
+  background-size: 30% 100%, 100% 100%; background-repeat: no-repeat;
+  animation: ny-sheen 8s ease-in-out 1.6s infinite;
+}
+:root[data-season="ano-novo"] .ny-header {
+  position: absolute; inset: 0; z-index: 0; display: block; pointer-events: none;
+  animation: ny-fade-in 1s ease-out both;
+}
+.ny-defs { position: absolute; }
+:root[data-season="ano-novo"] .ny-stars { position: absolute; inset: 0; background-repeat: repeat; }
+:root[data-season="ano-novo"] .ny-stars--a {
+  background-size: 310px 130px;
+  background-image:
+    radial-gradient(circle at 124px 78px, rgba(255,255,255,0.72) 0.7px, transparent 1.7px),
+    radial-gradient(circle at 300px 11px, rgba(255,255,255,0.75) 1.0px, transparent 1.7px),
+    radial-gradient(circle at 285px 32px, rgba(255,255,255,0.55) 0.9px, transparent 1.7px),
+    radial-gradient(circle at 284px 63px, rgba(255,255,255,0.65) 1.0px, transparent 1.6px),
+    radial-gradient(circle at 80px 114px, rgba(255,255,255,0.91) 0.7px, transparent 1.5px),
+    radial-gradient(circle at 35px 23px, rgba(255,255,255,0.83) 0.9px, transparent 1.6px),
+    radial-gradient(circle at 18px 108px, rgba(255,255,255,0.88) 0.8px, transparent 1.8px),
+    radial-gradient(circle at 201px 94px, rgba(255,255,255,0.84) 0.8px, transparent 1.8px),
+    radial-gradient(circle at 298px 59px, rgba(255,255,255,0.93) 0.6px, transparent 1.6px),
+    radial-gradient(circle at 21px 20px, rgba(255,255,255,0.70) 0.7px, transparent 1.8px),
+    radial-gradient(circle at 157px 56px, rgba(255,255,255,0.70) 0.7px, transparent 1.6px),
+    radial-gradient(circle at 302px 55px, rgba(255,255,255,0.74) 1.0px, transparent 1.8px);
+  animation: ny-star 3.4s ease-in-out infinite alternate;
+}
+:root[data-season="ano-novo"] .ny-stars--b {
+  background-size: 430px 150px;
+  background-image:
+    radial-gradient(circle at 240px 98px, rgba(255,255,255,0.58) 0.6px, transparent 1.8px),
+    radial-gradient(circle at 176px 131px, rgba(255,255,255,0.68) 0.9px, transparent 1.6px),
+    radial-gradient(circle at 318px 13px, rgba(255,255,255,0.81) 0.6px, transparent 1.9px),
+    radial-gradient(circle at 374px 111px, rgba(255,255,255,0.53) 0.6px, transparent 1.5px),
+    radial-gradient(circle at 262px 19px, rgba(255,255,255,0.84) 0.7px, transparent 1.8px),
+    radial-gradient(circle at 55px 77px, rgba(255,255,255,0.55) 0.6px, transparent 1.8px),
+    radial-gradient(circle at 47px 71px, rgba(255,255,255,0.91) 0.7px, transparent 1.6px),
+    radial-gradient(circle at 25px 54px, rgba(255,255,255,0.80) 0.5px, transparent 1.7px),
+    radial-gradient(circle at 196px 128px, rgba(255,255,255,0.52) 0.6px, transparent 1.8px),
+    radial-gradient(circle at 60px 3px, rgba(255,255,255,0.51) 0.8px, transparent 1.9px),
+    radial-gradient(circle at 106px 87px, rgba(255,255,255,0.45) 0.6px, transparent 1.7px),
+    radial-gradient(circle at 11px 131px, rgba(255,255,255,0.49) 0.8px, transparent 1.9px);
+  animation: ny-star 4.6s ease-in-out -2.3s infinite alternate-reverse;
+}
+:root[data-season="ano-novo"] .header-inner { position: relative; z-index: 1; }
+:root[data-season="ano-novo"] .brand { position: relative; }
+:root[data-season="ano-novo"] .brand::before {
+  content: ""; position: absolute; z-index: -1; top: 50%; left: 41px; width: 150px; height: 110px;
+  margin: -55px 0 0 -75px; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(247,230,189,.30), transparent);
+  animation: ny-halo 3.4s ease-in-out infinite alternate;
+}
+:root[data-season="ano-novo"] .brand-text p { color: #cdd8f2; }
+:root[data-season="ano-novo"] .header-badge { border-color: rgba(226,189,114,.5); }
+
+/* 5. Fogos de artifício ---------------------------------------- */
+:root[data-season="ano-novo"] .ny-burst {
+  --c: var(--ny-gold);
+  position: absolute; top: var(--y); left: var(--x); width: var(--size); height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2); color: var(--c);
+}
+:root[data-season="ano-novo"] .ny-burst--blue   { --c: #7db4ff; }
+:root[data-season="ano-novo"] .ny-burst--red    { --c: #ff6b86; }
+:root[data-season="ano-novo"] .ny-burst--silver { --c: var(--ny-silver); }
+:root[data-season="ano-novo"] .ny-burst svg {
+  position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible;
+  fill: currentColor; stroke: currentColor; stroke-width: .45; stroke-opacity: .45; stroke-linecap: round;
+  opacity: 0; will-change: transform, opacity;
+}
+:root[data-season="ano-novo"] .ny-burst-outer { animation: ny-burst-out 7.5s linear var(--delay) infinite; }
+:root[data-season="ano-novo"] .ny-burst svg.ny-burst-inner { color: var(--ny-gold-soft); animation: ny-burst-in 7.5s linear var(--delay) infinite; }
+:root[data-season="ano-novo"] .ny-burst::before {                                        /* rastro do foguete */
+  content: ""; position: absolute; top: 50%; left: 50%; width: 2px; height: 22px; margin-left: -1px;
+  background: linear-gradient(var(--ny-gold-soft), transparent); border-radius: 2px;
+  opacity: 0; transform-origin: top; animation: ny-trail 7.5s ease-out var(--delay) infinite;
+}
+:root[data-season="ano-novo"] .ny-burst::after {                                         /* clarão no céu */
+  content: ""; position: absolute; inset: -30%;
+  background: radial-gradient(closest-side, var(--c), transparent); mix-blend-mode: screen;
+  opacity: 0; animation: ny-flash 7.5s linear var(--delay) infinite;
+}
+
+/* 6. Contagem para a virada ------------------------------------- */
+:root[data-season="ano-novo"] .ny-countdown {
+  position: absolute; z-index: 1; top: calc(50% - 2px); left: 50%; margin: 0; padding: 8px 16px;
+  display: flex; align-items: baseline; gap: 6px; translate: -50% -50%;
+  color: #e9eefb; background: rgba(4,11,34,.9); border: 1px solid rgba(226,189,114,.55); border-radius: 999px;
+  font-size: .82rem; font-weight: 600; white-space: nowrap;
+  animation: ny-pop .6s cubic-bezier(.2,.9,.3,1.2) .5s both;
+}
+:root[data-season="ano-novo"] .ny-countdown strong {
+  color: var(--ny-gold-soft); font-family: Inter,"Segoe UI",sans-serif; font-size: 1rem; font-weight: 800;
+  letter-spacing: -.02em; font-variant-numeric: tabular-nums;
+}
+
+/* 7. Navegação e superfícies ------------------------------------ */
+:root[data-season="ano-novo"] .mode-tab { transition: color .2s ease, background .2s ease; }
+:root[data-season="ano-novo"] .mode-tab.active::after {
+  background: linear-gradient(90deg, var(--blue-600), var(--ny-gold), var(--blue-600));
+  transform-origin: center; animation: ny-underline .45s cubic-bezier(.2,.8,.2,1) both;
+}
+:root[data-season="ano-novo"] .section-kicker { color: var(--ny-gold-ink); }
+:root[data-season="ano-novo"] .update-banner { border-left-color: var(--ny-gold); }
+:root[data-season="ano-novo"] .update-icon { color: var(--ny-gold-ink); background: var(--ny-gold-100); }
+/* Fio dourado no topo do destaque de preço: festivo sem tocar nos números */
+:root[data-season="ano-novo"] .price-spotlight { box-shadow: inset 0 3px 0 var(--ny-gold), var(--shadow-sm); }
+:root[data-season="ano-novo"] .site-main > [role="tabpanel"]:not([hidden]) {
+  animation: ny-panel-in .35s cubic-bezier(.2,.8,.2,1) backwards;
+}
+
+/* 8. Microinterações -------------------------------------------- */
+:root[data-season="ano-novo"] .theme-toggle { position: relative; overflow: hidden; }
+:root[data-season="ano-novo"] .theme-toggle::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(100deg, transparent 30%, rgba(247,230,189,.4) 50%, transparent 70%);
+  transform: translateX(-120%); transition: transform .6s ease;
+}
+:root[data-season="ano-novo"] .theme-toggle:hover { border-color: rgba(226,189,114,.65); }
+:root[data-season="ano-novo"] .theme-toggle:hover::after { transform: translateX(120%); }
+:root[data-season="ano-novo"] .catalog-card:hover { border-color: var(--ny-gold); }
+:root[data-season="ano-novo"] .plan-chip { transition: border-color .2s ease, background .2s ease, transform .2s ease; }
+:root[data-season="ano-novo"] .plan-chip:hover:not(:disabled) { transform: translateY(-1px); }
+
+/* 9. Rodapé ------------------------------------------------------ */
+:root[data-season="ano-novo"] .site-footer {
+  background: linear-gradient(110deg, var(--ny-night-950), var(--ny-night-700));
+  border-top: 3px solid var(--ny-gold);
+}
+:root[data-season="ano-novo"] .site-footer,
+:root[data-season="ano-novo"] .site-footer p,
+:root[data-season="ano-novo"] .site-footer strong { color: #f5f7fd; }
+:root[data-season="ano-novo"] .site-footer span { color: #c6d1ec; }
+:root[data-season="ano-novo"] .site-footer .ny-greeting {
+  display: block; margin-top: 4px; color: var(--ny-gold-soft); font-size: .78rem; font-weight: 600;
+}
+
+/* 10. Tema escuro ------------------------------------------------- */
+:root[data-season="ano-novo"][data-theme="dark"] .price-spotlight { box-shadow: inset 0 3px 0 #b8935a, var(--shadow-sm); }
+:root[data-season="ano-novo"][data-theme="dark"] .update-banner { border-left-color: #b8935a; }
+
+/* 11. Telas menores ------------------------------------------------ */
+@media (max-width: 1180px) {                /* sem espaço no centro: a contagem vira uma linha própria */
+  :root[data-season="ano-novo"] .ny-countdown {
+    position: relative; top: auto; left: auto; width: max-content; margin: -4px auto 0; padding: 4px 13px;
+    translate: none; font-size: .76rem;
+  }
+  :root[data-season="ano-novo"] .ny-countdown strong { font-size: .86rem; }
+  :root[data-season="ano-novo"] .site-header { padding-bottom: 14px; }
+  /* Fogos ao lado da contagem, longe do título */
+  :root[data-season="ano-novo"] .ny-burst { --y: 98px !important; }
+  :root[data-season="ano-novo"] .ny-burst:nth-of-type(3) { --x: 24% !important; }
+  :root[data-season="ano-novo"] .ny-burst:nth-of-type(4) { --x: 77% !important; }
+  :root[data-season="ano-novo"] .ny-burst:nth-of-type(5) { --x: 10% !important; }
+  :root[data-season="ano-novo"] .ny-burst:nth-of-type(6) { --x: 90% !important; }
+}
+@media (max-width: 760px) {
+  :root[data-season="ano-novo"] .ny-burst { --y: 92px !important; --size: 74px !important; }
+  :root[data-season="ano-novo"] .ny-burst:nth-of-type(3) { --x: 15% !important; }
+  :root[data-season="ano-novo"] .ny-burst:nth-of-type(4) { --x: 85% !important; }
+  :root[data-season="ano-novo"] .ny-burst:nth-of-type(n+7) { display: none; }          /* menos explosões no celular */
+  :root[data-season="ano-novo"] .ny-bubbles--near { display: none; }
+  :root[data-season="ano-novo"] .brand::before { left: 34px; width: 120px; height: 90px; margin: -45px 0 0 -60px; }
+}
+
+/* 12. Menos movimento: céu parado e iluminado, sem explosões em sequência */
+@media (prefers-reduced-motion: reduce) {
+  :root[data-season="ano-novo"] .ny-bubbles,
+  :root[data-season="ano-novo"] .ny-bubbles::before,
+  :root[data-season="ano-novo"] .ny-stars,
+  :root[data-season="ano-novo"] .ny-header,
+  :root[data-season="ano-novo"] .ny-countdown,
+  :root[data-season="ano-novo"] .ny-burst::before,
+  :root[data-season="ano-novo"] .ny-burst::after,
+  :root[data-season="ano-novo"] .brand::before,
+  :root[data-season="ano-novo"] .site-header::after,
+  :root[data-season="ano-novo"] .mode-tab.active::after,
+  :root[data-season="ano-novo"] .site-main > [role="tabpanel"]:not([hidden]) { animation: none !important; }
+  :root[data-season="ano-novo"] .ny-burst svg { animation: none !important; opacity: .6; }
+  :root[data-season="ano-novo"] .ny-burst:nth-of-type(n+5) { display: none; }
+  :root[data-season="ano-novo"] .site-header::after { background-size: 0 0, 100% 100%; }
+  :root[data-season="ano-novo"] .theme-toggle::after { display: none; }
+}
+
+@media print {
+  .ny-sky, .ny-header, .ny-countdown { display: none !important; }
 }
 
 /* Correções de usabilidade mobile: rolagem nativa nas sugestões e nomes legíveis. */

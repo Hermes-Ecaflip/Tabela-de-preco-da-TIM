@@ -13,7 +13,7 @@ class TemaNatalTests(unittest.TestCase):
 
     def test_temporada_definida_antes_da_pintura(self):
         head = self.html.split("</head>")[0]
-        self.assertIn("dataset.season = 'natal'", head)
+        self.assertIn("dataset.season = season", head)
         self.assertIn("get('natal')", head)
 
     def test_decoracao_nao_e_lida_por_leitor_de_tela(self):
@@ -21,7 +21,7 @@ class TemaNatalTests(unittest.TestCase):
             self.assertRegex(self.html, rf'class="{classe}" aria-hidden="true"')
 
     def test_estilos_de_natal_ficam_restritos_a_temporada(self):
-        bloco = self.css.split("TEMPORADA DE NATAL", 1)[1].split("Correções de usabilidade mobile", 1)[0]
+        bloco = self.css.split("TEMPORADA DE NATAL", 1)[1].split("TEMPORADA DE ANO NOVO", 1)[0]
         for seletor in re.findall(r"^([^@/\s}][^{}]*)\{", bloco, flags=re.MULTILINE):
             for parte in seletor.split(","):
                 parte = parte.strip()

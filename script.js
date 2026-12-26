@@ -373,8 +373,10 @@ function applyTheme(theme, persist = false) {
   elThemeToggle.setAttribute('aria-label', actionLabel);
   elThemeToggle.title = actionLabel;
   elThemeToggleText.textContent = isDark ? 'Tema claro' : 'Tema escuro';
-  const isChristmas = document.documentElement.dataset.season === 'natal';
-  elThemeColorMeta.content = isChristmas ? (isDark ? '#03201a' : '#062b23') : (isDark ? '#08111f' : '#061436');
+  const season = document.documentElement.dataset.season;
+  elThemeColorMeta.content = season === 'natal' ? (isDark ? '#03201a' : '#062b23')
+    : season === 'ano-novo' ? (isDark ? '#040b22' : '#0a1740')
+    : (isDark ? '#08111f' : '#061436');
 
   if (persist) {
     try { localStorage.setItem(THEME_STORAGE_KEY, nextTheme); } catch (error) { /* armazenamento indisponível */ }
@@ -1757,6 +1759,47 @@ elChangesLists.addEventListener('click', e => {
   const picker = elCompareInput.closest('.compare-picker');
   if (picker && picker.getBoundingClientRect().top < 70) picker.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
+
+
+/* ── Contagem para a virada (só na temporada de Ano Novo) ── */
+/**
+ * Partes do texto da contagem: em dias até 30/12, em horas e minutos no dia 31
+ * e "Feliz ANO!" em janeiro. O ano é calculado, então vale para todas as viradas.
+ */
+function newYearMessage(now = new Date()) {
+  const year = now.getFullYear();
+  if (now.getMonth() === 0) return ['Feliz', `${year}!`, ''];
+
+  const nextYear = year + 1;
+  const isEve = now.getMonth() === 11 && now.getDate() === 31;
+  if (isEve) {
+    const minutes = Math.ceil((new Date(nextYear, 0, 1) - now) / 60000);
+    const hours = Math.floor(minutes / 60);
+    const rest = minutes % 60;
+    const time = hours ? `${hours}h${String(rest).padStart(2, '0')}` : `${rest} min`;
+    return [!hours && rest === 1 ? 'Falta' : 'Faltam', time, `para ${nextYear}`];
+  }
+  // Date.UTC evita erro de um dia em lugares com horário de verão
+  const days = Math.round((Date.UTC(nextYear, 0, 1) - Date.UTC(year, now.getMonth(), now.getDate())) / 86400000);
+  return ['Faltam', `${days} dias`, `para ${nextYear}`];
+}
+
+function renderNewYearCountdown() {
+  const el = document.getElementById('newYearCountdown');
+  if (!el) return;
+  const [before, highlight, after] = newYearMessage();
+  const text = [before, highlight, after].filter(Boolean).join(' ');
+  if (el.dataset.text === text) return;
+  el.dataset.text = text;
+  const strong = document.createElement('strong');
+  strong.textContent = highlight;
+  el.replaceChildren(`${before} `, strong, after ? ` ${after}` : '');
+}
+
+if (document.documentElement.dataset.season === 'ano-novo') {
+  renderNewYearCountdown();
+  setInterval(renderNewYearCountdown, 15000);
+}
 
 
 /* ──────────────────────────────────────────────────────────
