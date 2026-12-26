@@ -625,17 +625,13 @@
         <div><dt>Vidas</dt><dd data-campo="vidas">3</dd></div>
       </dl>
       <div class="jogo-area">
-        <canvas class="jogo-quadro" tabindex="0" role="img" aria-label="Labirinto do jogo. Use as setas para andar e a barra de espaço para pausar."></canvas>
+        <canvas class="jogo-quadro" tabindex="0" role="img" aria-label="Labirinto do jogo. Deslize o dedo ou use as setas do teclado para andar; a barra de espaço pausa."></canvas>
         <div class="jogo-aviso" aria-live="polite">
           <h3></h3>
           <p></p>
           <button type="button" class="jogo-principal" data-acao="jogar"></button>
           <button type="button" class="jogo-esconder" data-acao="esconder">Esconder o jogo de novo</button>
         </div>
-      </div>
-      <div class="jogo-setas">
-        ${[['cima', 'Cima', 'M12 5v14M6 11l6-6 6 6'], ['esquerda', 'Esquerda', 'M19 12H5M11 6l-6 6 6 6'], ['direita', 'Direita', 'M5 12h14M13 6l6 6-6 6'], ['baixo', 'Baixo', 'M12 5v14M6 13l6 6 6-6']]
-          .map(([nome, rotulo, d]) => `<button type="button" class="jogo-seta jogo-seta--${nome}" data-seta="${nome}" aria-label="${rotulo}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"></path></svg></button>`).join('')}
       </div>`;
     document.body.append(dialogo);
 
@@ -663,7 +659,7 @@
       estadoNaTela = jogo.estado;
       const toque = window.matchMedia?.('(pointer: coarse)').matches;
       const textos = {
-        menu: ['Você achou o jogo secreto!', `Colete todos os pacotes de dados e fuja das interferências. Pegue uma antena para ganhar reforço e eliminar quem estiver no caminho. ${toque ? 'Deslize o dedo no labirinto ou use as setas da tela.' : 'Ande com as setas do teclado; a barra de espaço pausa.'}`, 'Jogar'],
+        menu: ['Você achou o jogo secreto!', `Colete todos os pacotes de dados e fuja das interferências. Pegue uma antena para ganhar reforço e eliminar quem estiver no caminho. ${toque ? 'Para andar, deslize o dedo em qualquer lugar da tela.' : 'Ande com as setas do teclado; a barra de espaço pausa.'}`, 'Jogar'],
         preparar: [`Fase ${jogo.fase}`, 'Prepare-se', ''],
         pausa: ['Jogo pausado', '', 'Continuar'],
         venceu: ['Sinal recuperado!', 'A próxima fase tem outro labirinto.', ''],
@@ -772,28 +768,25 @@
       }
     });
 
-    dialogo.querySelectorAll('[data-seta]').forEach(botao => {
-      const virar = () => jogo.virar(...SETAS[botao.dataset.seta]);
-      botao.addEventListener('pointerdown', evento => { evento.preventDefault(); virar(); });
-      botao.addEventListener('click', virar);       // leitor de tela e teclado
+    // Deslizar o dedo em qualquer ponto da tela: vira assim que o movimento fica claro,
+    // sem precisar soltar, então dá para emendar várias curvas em um gesto só
+    const DESLIZE_MINIMO = 16;
+    let gesto = null;
+    dialogo.addEventListener('pointerdown', evento => {
+      if (!evento.isPrimary || evento.target.closest('button')) return;
+      gesto = { id: evento.pointerId, x: evento.clientX, y: evento.clientY };
     });
-
-    // Deslizar o dedo: vira assim que o movimento fica claro, sem precisar soltar
-    let toqueInicial = null;
-    canvas.addEventListener('pointerdown', evento => {
-      toqueInicial = { x: evento.clientX, y: evento.clientY };
-      canvas.setPointerCapture?.(evento.pointerId);
+    dialogo.addEventListener('pointermove', evento => {
+      if (!gesto || evento.pointerId !== gesto.id) return;
+      const dx = evento.clientX - gesto.x;
+      const dy = evento.clientY - gesto.y;
+      const horizontal = Math.abs(dx) > Math.abs(dy);
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < DESLIZE_MINIMO) return;
+      jogo.virar(horizontal ? Math.sign(dx) : 0, horizontal ? 0 : Math.sign(dy));
+      gesto.x = evento.clientX;
+      gesto.y = evento.clientY;
     });
-    canvas.addEventListener('pointermove', evento => {
-      if (!toqueInicial) return;
-      const dx = evento.clientX - toqueInicial.x;
-      const dy = evento.clientY - toqueInicial.y;
-      if (Math.max(Math.abs(dx), Math.abs(dy)) < 18) return;
-      if (Math.abs(dx) > Math.abs(dy)) jogo.virar(Math.sign(dx), 0);
-      else jogo.virar(0, Math.sign(dy));
-      toqueInicial = { x: evento.clientX, y: evento.clientY };
-    });
-    ['pointerup', 'pointercancel'].forEach(tipo => canvas.addEventListener(tipo, () => { toqueInicial = null; }));
+    ['pointerup', 'pointercancel'].forEach(tipo => dialogo.addEventListener(tipo, () => { gesto = null; }));
 
     document.addEventListener('visibilitychange', () => { if (document.hidden) jogo.pausar(); });
     if (typeof ResizeObserver === 'function') new ResizeObserver(ajustarTamanho).observe(area);

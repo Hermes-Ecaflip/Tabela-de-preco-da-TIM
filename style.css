@@ -1675,8 +1675,9 @@ summary {
   width: min(100vw,560px); max-width: none; height: min(100dvh,860px); max-height: none; margin: auto; padding: 14px;
   color: #eef3ff; background: #0a1a45; border: 1px solid #2b4a9c; border-radius: 18px;
   overflow: hidden; overscroll-behavior: contain;
+  touch-action: none; -webkit-user-select: none; user-select: none;   /* o deslize é do jogo, não da página */
 }
-.jogo[open] { display: grid; grid-template-rows: auto auto minmax(0,1fr) auto; gap: 10px; }
+.jogo[open] { display: grid; grid-template-rows: auto auto minmax(0,1fr); gap: 10px; }
 .jogo::backdrop { background: rgba(3,9,26,.82); }
 .jogo-topo { display: flex; align-items: center; gap: 8px; }
 .jogo-topo h2 { margin-right: auto; color: #fff; font-family: Inter,"Segoe UI",sans-serif; font-size: 1.15rem; letter-spacing: -.02em; }
@@ -1691,11 +1692,11 @@ summary {
 .jogo-placar dt { color: #b4c4ea; font-size: .7rem; }
 .jogo-placar dd { margin: 0; font-family: Inter,"Segoe UI",sans-serif; font-size: 1rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 .jogo-area { min-width: 0; min-height: 0; position: relative; display: grid; place-items: center; overflow: hidden; }
-.jogo-quadro { display: block; border-radius: 10px; touch-action: none; -webkit-user-select: none; user-select: none; }
+.jogo-quadro { display: block; border-radius: 10px; }
 .jogo-quadro:focus-visible { outline: 2px solid #7ee2ff; outline-offset: -2px; }
 .jogo-aviso {
   width: min(86%,340px); max-height: 100%; padding: 20px; position: absolute; display: grid; gap: 10px;
-  text-align: center; background: rgba(6,16,46,.95); border: 1px solid #3a5fc0; border-radius: 14px; overflow: auto;
+  text-align: center; background: rgba(6,16,46,.95); border: 1px solid #3a5fc0; border-radius: 14px; overflow: auto; touch-action: pan-y;
 }
 .jogo-aviso[hidden], .jogo-aviso [hidden] { display: none; }
 .jogo-aviso h3 { color: #fff; font-family: Inter,"Segoe UI",sans-serif; font-size: 1.15rem; line-height: 1.25; }
@@ -1705,34 +1706,16 @@ summary {
 .jogo-principal:hover { background: #ffe5ad; }
 .jogo-esconder { min-height: 36px; color: #b4c4ea; background: none; font-size: .78rem; text-decoration: underline; }
 .jogo button:focus-visible, .jogo-atalho:focus-visible { outline: 3px solid #7ee2ff; outline-offset: 2px; }
-.jogo-setas { display: none; }
-.jogo-seta {
-  display: grid; place-items: center; color: #eef3ff; background: rgba(255,255,255,.11);
-  border: 1px solid rgba(255,255,255,.2); border-radius: 13px; touch-action: none; -webkit-user-select: none; user-select: none;
-}
-.jogo-seta:active { background: rgba(126,226,255,.35); }
-.jogo-seta svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.jogo-seta--cima { grid-area: cima; }
-.jogo-seta--baixo { grid-area: baixo; }
-.jogo-seta--esquerda { grid-area: esquerda; }
-.jogo-seta--direita { grid-area: direita; }
-@media (pointer: coarse) {
-  .jogo-setas {
-    display: grid; justify-content: center; gap: 6px;
-    grid-template: "esquerda cima direita" 50px "esquerda baixo direita" 50px / 84px 100px 84px;
-  }
-}
 @media (max-width: 600px) {
   .jogo { width: 100vw; height: 100dvh; padding: 10px; border: 0; border-radius: 0; }
 }
-/* Celular deitado: labirinto à esquerda, placar e setas à direita */
+/* Celular deitado: labirinto à esquerda, placar à direita */
 @media (max-height: 520px) and (orientation: landscape) {
   .jogo { width: 100vw; height: 100dvh; padding: 8px 12px; border: 0; border-radius: 0; }
-  .jogo[open] { grid-template: "area topo" auto "area placar" auto "area setas" minmax(0,1fr) / minmax(0,1fr) 290px; }
+  .jogo[open] { grid-template: "area topo" auto "area placar" minmax(0,1fr) / minmax(0,1fr) 290px; }
   .jogo-area { grid-area: area; }
   .jogo-topo { grid-area: topo; }
-  .jogo-placar { grid-area: placar; }
-  .jogo-setas { grid-area: setas; align-self: end; }
+  .jogo-placar { grid-area: placar; align-self: start; }
   .jogo-aviso { padding: 14px; gap: 7px; }
 }
 @media print { .jogo, .jogo-atalho { display: none !important; } }
