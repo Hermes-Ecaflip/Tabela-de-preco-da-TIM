@@ -17,6 +17,11 @@ class JogoEscondidoTests(unittest.TestCase):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertNotIn("Caça-Sinal", html)
 
+    def test_nao_deixa_atalho_na_pagina(self):
+        script = (ROOT / "jogo.js").read_text(encoding="utf-8")
+        self.assertNotIn("footer", script)
+        self.assertEqual(script.count("document.body.append"), 1)   # só a janela do jogo
+
     def test_codigo_guardado_so_como_numero(self):
         script = (ROOT / "jogo.js").read_text(encoding="utf-8")
         self.assertTrue(re.search(r"HASH_DO_CODIGO = 0x[0-9a-f]{8};", script))

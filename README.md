@@ -126,7 +126,7 @@ Entra sozinho de **26 de dezembro a 6 de janeiro**, todos os anos, e depois o si
 
 ## 🕹️ Jogo escondido
 
-O site tem um jogo de labirinto escondido, o **Caça-Sinal**. Ele abre quando alguém digita o código secreto no campo de busca de produtos. Depois disso, um atalho discreto fica no rodapé daquele aparelho, e o botão "Esconder o jogo de novo" o remove.
+O site tem um jogo de labirinto escondido, o **Caça-Sinal**. Ele só abre quando alguém digita o código secreto no campo de busca de produtos, e é preciso digitar de novo a cada vez. Fora isso, nada na página indica que ele existe.
 
 O código não está escrito aqui nem no `jogo.js` (só um resumo numérico dele), porque o repositório é público. Isso serve para manter a surpresa, não é uma proteção. Para trocar o código, rode `node jogo.js NOVOCODIGO` e cole o número em `HASH_DO_CODIGO`, no início do `jogo.js`.
 

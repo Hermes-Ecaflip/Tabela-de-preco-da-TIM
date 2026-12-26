@@ -3,7 +3,8 @@
    Um chip percorre o labirinto, coleta os pacotes de dados e foge
    das interferências. Cada fase tem um labirinto novo.
 
-   Fica invisível até alguém digitar o código no campo de busca.
+   Só abre quando alguém digita o código no campo de busca, toda vez.
+   Não deixa nenhum botão ou sinal na página.
    Não lê nem altera preços, planos ou qualquer dado do site.
 
    Partes: 1. código · 2. labirinto · 3. regras · 4. desenho · 5. tela
@@ -593,17 +594,13 @@
   }
 
   /* ── 5. Tela, controles e desbloqueio ── */
-  const CHAVE_LIBERADO = 'tim-jogo-liberado';
   const CHAVE_RECORDE = 'tim-jogo-recorde';
 
   function ler(chave) {
     try { return localStorage.getItem(chave); } catch (erro) { return null; }
   }
   function gravar(chave, valor) {
-    try {
-      if (valor === null) localStorage.removeItem(chave);
-      else localStorage.setItem(chave, valor);
-    } catch (erro) { /* armazenamento indisponível: vale só nesta visita */ }
+    try { localStorage.setItem(chave, valor); } catch (erro) { /* armazenamento indisponível: vale só nesta visita */ }
   }
 
   let tela = null;
@@ -630,7 +627,6 @@
           <h3></h3>
           <p></p>
           <button type="button" class="jogo-principal" data-acao="jogar"></button>
-          <button type="button" class="jogo-esconder" data-acao="esconder">Esconder o jogo de novo</button>
         </div>
       </div>`;
     document.body.append(dialogo);
@@ -678,7 +674,6 @@
         const principal = aviso.querySelector('.jogo-principal');
         principal.textContent = botao;
         principal.hidden = !botao;
-        aviso.querySelector('.jogo-esconder').hidden = jogo.estado !== 'menu' && jogo.estado !== 'fim';
         if (botao && antes) principal.focus({ preventScroll: true });
       }
     }
@@ -744,11 +739,6 @@
         jogo.alternarPausa();
         if (jogo.estado !== 'pausa') canvas.focus({ preventScroll: true });
       }
-      if (acao === 'esconder') {
-        gravar(CHAVE_LIBERADO, null);
-        document.querySelector('.jogo-atalho')?.remove();
-        dialogo.close();
-      }
     });
 
     const SETAS = { cima: [0, -1], baixo: [0, 1], esquerda: [-1, 0], direita: [1, 0] };
@@ -800,20 +790,8 @@
     tela.abrir();
   }
 
-  /** Depois de liberado, um atalho discreto fica no rodapé deste aparelho. */
-  function mostrarAtalho() {
-    const rodape = document.querySelector('.footer-inner');
-    if (!rodape || rodape.querySelector('.jogo-atalho')) return;
-    const atalho = document.createElement('button');
-    atalho.type = 'button';
-    atalho.className = 'jogo-atalho';
-    atalho.textContent = 'Jogar Caça-Sinal';
-    atalho.addEventListener('click', abrirJogo);
-    rodape.append(atalho);
-  }
-
   if (typeof HTMLDialogElement !== 'function') return;   // navegador muito antigo: o jogo não aparece
-  if (ler(CHAVE_LIBERADO) === '1') mostrarAtalho();
+  try { localStorage.removeItem('tim-jogo-liberado'); } catch (erro) { /* marca da primeira versão, que mostrava um atalho */ }
 
   // Na captura, para o código não chegar à busca de produtos
   document.addEventListener('input', evento => {
@@ -823,8 +801,6 @@
     campo.value = '';
     campo.dispatchEvent(new Event('input', { bubbles: true }));
     campo.blur();
-    gravar(CHAVE_LIBERADO, '1');
-    mostrarAtalho();
     abrirJogo();
   }, true);
 })();
